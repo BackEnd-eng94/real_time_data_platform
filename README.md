@@ -29,7 +29,7 @@ API → Python ETL Pipeline → PostgreSQL → Streamlit Dashboard
 
 Under active development.
 
-Copyright (c) 2026 [Your Name]
+Copyright (c) 2026 Aman Kharabanda
 
 All rights reserved.
 
