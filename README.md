@@ -28,3 +28,11 @@ API → Python ETL Pipeline → PostgreSQL → Streamlit Dashboard
 ## Project Status
 
 Under active development.
+
+Copyright (c) 2026 [Your Name]
+
+All rights reserved.
+
+No permission is granted to copy, modify,
+distribute, or commercially use this code
+without prior written permission.
