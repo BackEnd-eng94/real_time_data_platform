@@ -9,9 +9,8 @@ The project demonstrates practical backend development, database integration, da
 - Python
 - PostgreSQL
 - Psycopg 3
-- Streamlit
-- Plotly
 - Git
+- SQL
 
 ## Key Capabilities
 
