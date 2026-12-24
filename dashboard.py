@@ -1,5 +1,4 @@
 import streamlit as st
-import plotly.express as px
 from main import main
 
 st.set_page_config(page_title = "Real-Time Data Platform",
@@ -31,13 +30,9 @@ if page == "Overview":
 
     with st.container():
         st.subheader("Pipeline performance")
-        tab1, tab2, tab3 = st.tabs(["ETL Architecture", "Pipeline", "Execution Details"])
+        tab1, tab2 = st.tabs(["Pipeline", "ETL Architecture"])
 
     with tab1:
-        st.subheader("ETL Architecture")
-        st.write("API -> Python -> PostgreSQL")
-
-    with tab2:
         st.subheader("Pipeline performance")
         col1, col2, col3 = st.columns(3)
 
@@ -49,8 +44,10 @@ if page == "Overview":
 
         with col3:
             st.metric("Records loaded", records_loaded)
-    with tab3:
-        st.subheader("Execution details")
+
+    with tab2:
+        st.subheader("ETL Architecture")
+        st.write("REST API  ⟹  Python (Data Extraction)  ⟹  Python (Data Transformation)  ⟹  Python (Data Loading)  ⟹  PostgreSQL")
 
 elif page == "Pipeline History":
      st.title("Pipeline History")

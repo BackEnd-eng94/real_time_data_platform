@@ -1,0 +1,17 @@
+.venv/
+
+
+*.py[cod]
+
+
+details.env
+
+
+.vscode/
+
+
+__pycache__/
+
+
+
+.git/

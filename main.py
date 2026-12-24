@@ -7,10 +7,10 @@ from loading import load
 from psycopg.rows import dict_row
 from loading import load
 
-load_dotenv(r"C:\Users\Aman\ETL Projects\real_time_data_platform\details.env")
+load_dotenv("details.env")
 
 class MissingDataBaseConfig(Exception):
-    def _init__ (self, detail):
+    def __init__ (self, detail):
         self.detail = detail
         super().__init__(detail)
 
