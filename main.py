@@ -26,16 +26,30 @@ def get_connection():
                            port= os.getenv("DB_PORT"),
                            host= os.getenv("DB_HOST") )
 
-    cur = conn.cursor()
-
-    cur.execute
-
+    cur = conn.cursor(row_factory = dict_row)
+    
     return conn, cur
 
 def main():
-    data = extract.extract_todos()
-    transformed_data = transform.transform_todos(data)
+
     conn, cur = get_connection()
+
+    cur.execute("SELECT * FROM todos")
+
+    data_set1 = cur.fetchall()
+
+
+# if theres data in the database already, perform incremental extraction, which will only append elements with id not present in the current database. 
+    if data_set1 is not None:
+        data = extract.incremental_extraction(data_set1)  # Visit the function to view my Logic
+
+
+# if data in the postgresql database is empty, extract all
+    else:
+        data = extract.extract_todos()
+        
+
+    transformed_data = transform.transform_todos(data)
 
     load.load_transformed_data(transformed_data, conn,cur)
 
@@ -44,8 +58,13 @@ def main():
     records_loaded = len(transformed_data)
 
     return records_extracted, records_transformed, records_loaded
-    
 
+
+    
 if __name__ == "__main__":
     main()
+
+
+
+
 
