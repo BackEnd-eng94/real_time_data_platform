@@ -8,9 +8,6 @@ The project demonstrates practical backend development, database integration, da
 
 - Python
 - PostgreSQL
-- Psycopg 3
-- Git
-- SQL
 
 ## Key Capabilities
 
