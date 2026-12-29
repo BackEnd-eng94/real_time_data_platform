@@ -1,13 +1,18 @@
 # Real-Time Data Platform
 
-A Python-based ETL platform designed to extract data from external APIs, transform records, and load them into PostgreSQL.
+I built a Python-based ETL platform designed to extract data from external APIs, transform records, and load them into PostgreSQL.
 
-The project demonstrates practical backend development, database integration, data processing, and pipeline monitoring through an interactive Streamlit dashboard.
+## I created and implemented the Incremental Loading function
 
-## Technology Stack
+The main implementation can be found in the `incremental_loading()` function.
+
+[View incremental_loading()](https://github.com/BackEnd-eng94/real_time_data_platform/commit/4f41aad9c94f58880e96e239521268a129263b8d#diff-8a6dc0cfbdf99853a97ffc360ffcf80fe5799c70c0847ea104124e218e79d53aR16-R53)
+
+## My Stack
 
 - Python
 - PostgreSQL
+- Docker
 
 ## Key Capabilities
 
@@ -20,16 +25,6 @@ The project demonstrates practical backend development, database integration, da
 
 ## Architecture
 
-API → Python ETL Pipeline → PostgreSQL → Streamlit Dashboard
+API → Python ETL Pipeline → PostgreSQL → Streamlit Interface
 
-## Project Status
 
-Under active development.
-
-Copyright (c) 2026 Aman Kharabanda
-
-All rights reserved.
-
-No permission is granted to copy, modify,
-distribute, or commercially use this code
-without prior written permission.

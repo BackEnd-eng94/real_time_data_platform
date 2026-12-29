@@ -23,6 +23,7 @@ def incremental_extraction(current_data_set):
      except requests.exceptions.Timeout:
           raise
 
+
      incremental_data = []
      id_exists = False  # If x["id"] from data exists in current_data_set True otherwise False
      for x in data:
