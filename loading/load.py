@@ -17,7 +17,12 @@ def load_transformed_data(transformed_data, conn, cur):
             INSERT INTO todos (id, title, completed)
             VALUES (%s, %s, %s)      
             ON CONFLICT(id)
-            DO NOTHING
+            DO UPDATE SET
+            title = EXCLUDED.title,
+            completed = EXCLUDED.completed
+
+            WHERE todos.title IS DISTINCT FROM EXCLUDED.title
+            OR todos.completed  IS DISTINCT FROM EXCLUDED.completed;
             """, (x["id"],x["title"], x["completed"])) 
             # here, %s is a placeholder for the values supplied in the tuple.
 
