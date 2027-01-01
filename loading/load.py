@@ -1,27 +1,27 @@
 from dotenv import load_dotenv
 import os 
-
+                                            #conn is the connection object i derived in main.py and cur is the cursor object, cur = conn.cursor()
 def load_transformed_data(transformed_data, conn, cur):
     load_dotenv(r"C:\Users\Aman\ETL Projects\real_time_data_platform\details.env")
 
-    class LoadingError(Exception):
-        def __init__(self, detail):
+    class LoadingError(Exception): # I created this class LoadingError(Exception), obviously it inherits from Exception,                                          
+        def __init__(self, detail):             # This is a design feature that allows to track and prevent propogation of errors.
             self.detail = detail
             super().__init__(detail)
 
-
-    # conn = psycopg.connect(dbname= os.getenv("DB_NAME"), user= os.getenv("DB_USER"), password = os.getenv("PASSWORD"), port = os.getenv("DB_PORT"), host = os.getenv("DB_HOST"))
-
-    try:
+    try:                          #  loading the transformed_data while preventing loading duplicate ids
         for x in transformed_data:
-
-            cur.execute(
-            """   
+            #Uses the cur object cur and cur.execute tells python to execute the sql query in the parenthesis
+            cur.execute(       
+            """    
             INSERT INTO todos (id, title, completed)
-            VALUES (%s, %s, %s) """
-                        
-                        , (x["id"],x["title"], x["completed"]))
+            VALUES (%s, %s, %s)      
+            ON CONFLICT(id)
+            DO NOTHING
+            """, (x["id"],x["title"], x["completed"])) 
+            # here, %s is a placeholder for the values supplied in the tuple.
 
+            # The key concept I used here is Idempotent insert, it prevents duplicate records with the same ID.
 
         conn.commit()
 

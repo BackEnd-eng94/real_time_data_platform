@@ -25,6 +25,6 @@ The main implementation can be found in the `incremental_loading()` function.
 
 ## Architecture
 
-API → Python ETL Pipeline → PostgreSQL → Streamlit Interface
+API -> Python ETL Pipeline -> PostgreSQL -> Streamlit Interface
 
 
